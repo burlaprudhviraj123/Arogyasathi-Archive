@@ -30,3 +30,4 @@ object DatabaseSecurityManager {
         return encoded
     }
 }
+

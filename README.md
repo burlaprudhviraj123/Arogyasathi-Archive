@@ -7,11 +7,18 @@
 
 ## 1. System Overview
 
-Arogyasathi implements a deterministic clinical governance and retrieval architecture designed for low-resource Android edge devices (2–3 GB RAM, no GPU):
-- **JEV (Judicial Evidence Validator):** Deterministic danger-sign escalation kernel (`JEVEscalate`), out-of-scope refusal guard (`JEVScope`), and citation validation (`JEVVerify`).
-- **Laya:** Edge multilingual engine supporting Hindi (Devanagari & Hinglish), Telugu, Tamil, Kannada, Malayalam, and Bengali (`LayaLexicon`, `LayaRetriever`, `LayaSynthesizer`).
+Arogyasathi implements a deterministic clinical governance and retrieval architecture designed for low-resource Android edge devices (2–3 GB RAM, no GPU) and aligns with the **MoHFW / ICMR 2026 Ayushman Arogya Mandir (SC-AAM) Clinical Workflow Guidelines (PIB PRID: 2251582)**:
+- **Neuro-Symbolic Sandwich Architecture:** Positions on-device quantized models at the input (distilled INT8 semantic intent classification) and output boundaries (context-aware patient directive structuring), while locking a deterministic, zero-hallucination safety firewall at the core.
+- **Official ICMR 4-Colour Clinical Triage:**
+  - 🔴 **Red:** Immediate life threat; JEV emergency gate triggers haptic alarm, auto-dials 108, sends an **Offline 2G Emergency SMS** to the Medical Officer, and renders a bilingual **Emergency Referral Slip PDF** with **Pre-Referral Care Stabilization** guidelines.
+  - 🟠 **Orange:** Specialist / Medical Officer evaluation required (High-Risk P1 visits: severe anemia, uncontrolled hypertension, SAM malnutrition).
+  - 🟡 **Yellow:** Manageable at Sub-Centre / ANM care (Routine Due P2 visits: ANC trimester checks, 20 UIP immunizations).
+  - 🟢 **Green:** Mild condition manageable locally at the village household by the ASHA worker.
+- **Tri-Modal Care Operations Ecosystem:**
+  1. *Offline Android Edge Client:* 100% offline Kotlin/Compose app with SQLCipher AES-256 database and Sherpa-ONNX on-device speech transcription.
+  2. *Facility Operations Web Workspace:* React/Vite + Django REST portal backed by Neon PostgreSQL for PHC Medical Officers and Sub-Centre supervisors.
+  3. *Telephony IVR Voice Gateway:* Interactive voice triage accessible over standard GSM voice calls for keypad feature phones.
 - **Chandrapuri Visit Engine:** Prioritized daily visit list scheduler over a 500-household register (2,234 members) following all block counting and priority conventions (`09_VIS`).
-- **Floating Capsule Navigation Dock:** Framer Motion spring-morphing active tab indicator, dark notification badges, and tactile active tab scaling.
 - **Dynamic Database Architecture:** Zero hardcoded worker profiles, sub-centre IDs, or village lists—every field is queried directly and dynamically from SQLite/Room and backed by Neon Postgres.
 
 ---
